@@ -1,3 +1,4 @@
+@'
 "use client";
 
 import { useState, useEffect } from "react";
@@ -50,10 +51,8 @@ export default function PublicHomePage() {
   const [expandedDescId, setExpandedDescId] = useState<string | null>(null);
   const [expandedAmenitiesId, setExpandedAmenitiesId] = useState<string | null>(null);
 
-  // Modal tab: "booking" or "reviews"
   const [modalTab, setModalTab] = useState<"booking" | "reviews">("booking");
 
-  // Booking Form States
   const [guestName, setGuestName] = useState("");
   const [phone, setPhone] = useState("");
   const [checkIn, setCheckIn] = useState("");
@@ -68,7 +67,6 @@ export default function PublicHomePage() {
   const [bookingSubmitting, setBookingSubmitting] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState(false);
 
-  // Review states
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewsLoading, setReviewsLoading] = useState(false);
   const [reviewName, setReviewName] = useState("");
@@ -198,7 +196,6 @@ export default function PublicHomePage() {
 
   return (
     <div className="min-h-screen bg-neutral-950 text-white flex flex-col">
-      {/* Header with Host Portal Button + Mobile Hamburger */}
       <header className="border-b border-white/10 bg-neutral-950/75 backdrop-blur-lg sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -211,7 +208,6 @@ export default function PublicHomePage() {
             </div>
           </div>
 
-          {/* Desktop Nav */}
           <div className="hidden sm:flex items-center gap-6">
             <a href="#about" className="text-xs text-neutral-300 hover:text-amber-400 transition">About Us</a>
             <a href="#blog" className="text-xs text-neutral-300 hover:text-amber-400 transition">Blog</a>
@@ -225,7 +221,6 @@ export default function PublicHomePage() {
             </Link>
           </div>
 
-          {/* Mobile Right Side: Host Portal Button + Hamburger */}
           <div className="flex sm:hidden items-center gap-2">
             <Link
               href="/portal"
@@ -242,7 +237,6 @@ export default function PublicHomePage() {
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
           <div className="sm:hidden bg-neutral-900/90 backdrop-blur-xl border-b border-white/10 px-4 py-4 space-y-1 text-center text-xs shadow-2xl">
             <a
@@ -270,7 +264,6 @@ export default function PublicHomePage() {
         )}
       </header>
 
-      {/* Hero Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 text-center space-y-4">
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
           Curated Luxury & Comfort in Uganda
@@ -280,7 +273,6 @@ export default function PublicHomePage() {
         </p>
       </section>
 
-      {/* Category Filters */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-8">
         <div className="flex items-center justify-center gap-2 flex-wrap">
           {categories.map((cat) => (
@@ -299,7 +291,6 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      {/* Property Grid */}
       <main className="max-w-7xl w-full mx-auto px-4 sm:px-8 pb-20 flex-1">
         {loading ? (
           <div className="text-center py-20 text-neutral-500 text-xs">Loading available properties...</div>
@@ -313,7 +304,6 @@ export default function PublicHomePage() {
                 className="bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between hover:border-white/20 transition"
               >
                 <div>
-                  {/* Horizontal Scrollable Image Gallery */}
                   <div className="h-48 bg-neutral-900/60 relative overflow-hidden group">
                     {Array.isArray(property.images) && property.images.length > 0 ? (
                       <div className="flex overflow-x-auto snap-x snap-mandatory h-full w-full scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none]">
@@ -352,7 +342,6 @@ export default function PublicHomePage() {
                       <span>🚿 {property.bathrooms || 1} Baths</span>
                     </div>
 
-                    {/* Amenities Toggle Dropdown */}
                     {Array.isArray(property.amenities) && property.amenities.length > 0 && (
                       <div className="pt-1">
                         <button
@@ -374,7 +363,6 @@ export default function PublicHomePage() {
                       </div>
                     )}
 
-                    {/* Description Toggle */}
                     {property.description && (
                       <div className="pt-1">
                         <button
@@ -421,7 +409,6 @@ export default function PublicHomePage() {
         )}
       </main>
 
-      {/* Dynamic Upsell Services Section */}
       <section id="upsells" className="border-t border-white/10 py-16 px-4 sm:px-8">
         <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-xl">
           <div className="space-y-2">
@@ -473,7 +460,6 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      {/* About Us Section */}
       <section id="about" className="border-t border-white/10 py-16 px-4 sm:px-8">
         <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-xl">
           <h2 className="text-2xl font-bold text-white">About La Estancia Vacation Homes</h2>
@@ -483,7 +469,6 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      {/* Blog Section */}
       <section id="blog" className="border-t border-white/10 py-16 px-4 sm:px-8">
         <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-xl">
           <h2 className="text-2xl font-bold text-white">Host & Traveler Blog</h2>
@@ -496,7 +481,6 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      {/* Contact Us Section */}
       <section id="contact" className="border-t border-white/10 py-16 px-4 sm:px-8">
         <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-xl">
           <h2 className="text-2xl font-bold text-white">Contact Us</h2>
@@ -522,11 +506,9 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      {/* Property Details, Booking & Reviews Modal */}
       {selectedProperty && (
         <div className="fixed inset-0 bg-neutral-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-neutral-900/80 backdrop-blur-xl border border-white/10 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative shadow-2xl">
-            {/* Close Button */}
             <button
               onClick={() => setSelectedProperty(null)}
               className="absolute top-5 right-5 bg-white/5 hover:bg-white/10 border border-white/10 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition cursor-pointer z-10"
@@ -577,7 +559,6 @@ export default function PublicHomePage() {
               </div>
             ) : (
               <>
-                {/* Modal Header */}
                 <div className="space-y-2">
                   <span className="bg-amber-500/10 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2.5 py-1 rounded-lg">
                     {selectedProperty.category}
@@ -586,7 +567,6 @@ export default function PublicHomePage() {
                   <p className="text-xs text-neutral-400">📍 {selectedProperty.location}</p>
                 </div>
 
-                {/* Property Specs */}
                 <div className="grid grid-cols-3 gap-4 bg-white/[0.03] p-4 rounded-2xl border border-white/10 text-center text-xs">
                   <div>
                     <span className="text-neutral-400 block mb-1">Bedrooms</span>
@@ -602,7 +582,6 @@ export default function PublicHomePage() {
                   </div>
                 </div>
 
-                {/* Modal Tab Switcher */}
                 <div className="flex border-b border-white/10">
                   <button
                     onClick={() => setModalTab("booking")}
@@ -622,7 +601,6 @@ export default function PublicHomePage() {
                   </button>
                 </div>
 
-                {/* BOOKING TAB CONTENT */}
                 {modalTab === "booking" ? (
                   <form onSubmit={handleBookingSubmit} className="space-y-4 bg-white/[0.03] border border-white/10 rounded-2xl p-5">
                     <h3 className="text-sm font-bold text-white">Reserve Your Stay</h3>
@@ -778,7 +756,6 @@ export default function PublicHomePage() {
                     </button>
                   </form>
                 ) : (
-                  /* REVIEWS TAB CONTENT */
                   <div className="space-y-6">
                     <div className="flex items-center justify-between bg-white/[0.03] p-4 rounded-2xl border border-white/10">
                       <div>
@@ -791,7 +768,6 @@ export default function PublicHomePage() {
                       </div>
                     </div>
 
-                    {/* Reviews List */}
                     <div className="space-y-3 max-h-48 overflow-y-auto pr-1">
                       {reviewsLoading ? (
                         <div className="text-center py-6 text-neutral-500 text-xs">Loading reviews...</div>
@@ -810,7 +786,6 @@ export default function PublicHomePage() {
                       )}
                     </div>
 
-                    {/* Submit Review Form */}
                     <form onSubmit={handleReviewSubmit} className="space-y-3 bg-white/[0.03] border border-white/10 rounded-2xl p-4">
                       <h4 className="text-xs font-bold text-white">Leave a Review</h4>
                       {reviewSuccess && <div className="text-emerald-400 text-[11px] font-medium">{reviewSuccess}</div>}
@@ -868,3 +843,6 @@ export default function PublicHomePage() {
     </div>
   );
 }
+'@ | Set-Content -Path "app\page.tsx" -Encoding utf8
+
+npm.cmd run build
