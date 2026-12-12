@@ -31,8 +31,18 @@ interface Review {
   created_at: string;
 }
 
+interface Upsell {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  pricing_unit: string;
+  icon: string;
+}
+
 export default function PublicHomePage() {
   const [properties, setProperties] = useState<Property[]>([]);
+  const [upsells, setUpsells] = useState<Upsell[]>([]);
   const [filteredCategory, setFilteredCategory] = useState("All");
   const [loading, setLoading] = useState(true);
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
@@ -69,6 +79,7 @@ export default function PublicHomePage() {
 
   useEffect(() => {
     fetchProperties();
+    fetchUpsells();
   }, []);
 
   useEffect(() => {
@@ -83,6 +94,18 @@ export default function PublicHomePage() {
       setProperties(data);
     }
     setLoading(false);
+  };
+
+  const fetchUpsells = async () => {
+    const { data, error } = await supabase
+      .from("upsells")
+      .select("*")
+      .eq("is_active", true)
+      .order("created_at", { ascending: false });
+
+    if (!error && data) {
+      setUpsells(data);
+    }
   };
 
   const fetchReviews = async (propertyId: string) => {
@@ -176,10 +199,10 @@ export default function PublicHomePage() {
   return (
     <div className="min-h-screen bg-neutral-950 text-white flex flex-col">
       {/* Header with Host Portal Button + Mobile Hamburger */}
-      <header className="border-b border-neutral-900 bg-neutral-950/90 backdrop-blur-md sticky top-0 z-30">
+      <header className="border-b border-white/10 bg-neutral-950/75 backdrop-blur-lg sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/15 backdrop-blur-sm border border-amber-400/30 flex items-center justify-center text-amber-400 font-bold">
               LE
             </div>
             <div>
@@ -212,7 +235,7 @@ export default function PublicHomePage() {
             </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="bg-neutral-900 border border-neutral-800 text-white p-2.5 rounded-xl text-sm font-bold cursor-pointer"
+              className="bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/10 text-white p-2.5 rounded-xl text-sm font-bold cursor-pointer transition"
             >
               {mobileMenuOpen ? "✕" : "☰"}
             </button>
@@ -221,34 +244,27 @@ export default function PublicHomePage() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="sm:hidden bg-neutral-900 border-b border-neutral-800 px-4 py-4 space-y-1 text-center text-xs shadow-2xl">
+          <div className="sm:hidden bg-neutral-900/90 backdrop-blur-xl border-b border-white/10 px-4 py-4 space-y-1 text-center text-xs shadow-2xl">
             <a
               href="#about"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 text-neutral-300 hover:text-white hover:bg-neutral-800/50 rounded-lg transition"
+              className="block py-2.5 text-neutral-300 hover:text-white hover:bg-white/5 rounded-lg transition"
             >
               About Us
             </a>
             <a
               href="#blog"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 text-neutral-300 hover:text-white hover:bg-neutral-800/50 rounded-lg transition"
+              className="block py-2.5 text-neutral-300 hover:text-white hover:bg-white/5 rounded-lg transition"
             >
               Blog
             </a>
             <a
               href="#upsells"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 text-amber-400 font-bold hover:bg-neutral-800/50 rounded-lg transition"
+              className="block py-2.5 text-amber-400 font-bold hover:bg-white/5 rounded-lg transition"
             >
               Upsell Services
-            </a>
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 text-neutral-300 hover:text-white hover:bg-neutral-800/50 rounded-lg transition"
-            >
-              Contact Us
             </a>
           </div>
         )}
@@ -273,8 +289,8 @@ export default function PublicHomePage() {
               onClick={() => setFilteredCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
                 filteredCategory === cat
-                  ? "bg-amber-500 text-neutral-950 font-bold"
-                  : "bg-neutral-900 hover:bg-neutral-800 text-neutral-300 border border-neutral-800"
+                  ? "bg-amber-500 text-neutral-950 font-bold shadow-lg shadow-amber-500/15"
+                  : "bg-white/5 hover:bg-white/10 backdrop-blur-md text-neutral-300 border border-white/10"
               }`}
             >
               {cat === "All" ? "All Categories" : cat}
@@ -294,11 +310,11 @@ export default function PublicHomePage() {
             {filteredProperties.map((property) => (
               <div
                 key={property.id}
-                className="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between"
+                className="bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between hover:border-white/20 transition"
               >
                 <div>
                   {/* Horizontal Scrollable Image Gallery */}
-                  <div className="h-48 bg-neutral-800 relative overflow-hidden group">
+                  <div className="h-48 bg-neutral-900/60 relative overflow-hidden group">
                     {Array.isArray(property.images) && property.images.length > 0 ? (
                       <div className="flex overflow-x-auto snap-x snap-mandatory h-full w-full scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none]">
                         {property.images.map((imgUrl, idx) => (
@@ -308,18 +324,18 @@ export default function PublicHomePage() {
                               alt={`${property.title} photo ${idx + 1}`}
                               className="w-full h-full object-cover"
                             />
-                            <span className="absolute bottom-2 right-2 bg-neutral-950/70 backdrop-blur-md text-white text-[9px] font-bold px-2 py-0.5 rounded-md">
+                            <span className="absolute bottom-2 right-2 bg-neutral-950/75 backdrop-blur-md border border-white/10 text-white text-[9px] font-bold px-2 py-0.5 rounded-md">
                               {idx + 1} / {property.images.length}
                             </span>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-neutral-600 text-xs">
+                      <div className="w-full h-full flex items-center justify-center text-neutral-500 text-xs">
                         No Image Available
                       </div>
                     )}
-                    <span className="absolute top-3 left-3 bg-neutral-950/80 backdrop-blur-md text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2.5 py-1 rounded-lg z-10 pointer-events-none">
+                    <span className="absolute top-3 left-3 bg-neutral-950/75 backdrop-blur-md text-amber-400 border border-amber-400/30 text-[10px] font-bold px-2.5 py-1 rounded-lg z-10 pointer-events-none">
                       {property.category || "Property"}
                     </span>
                   </div>
@@ -347,9 +363,9 @@ export default function PublicHomePage() {
                           {expandedAmenitiesId === property.id ? "▲ Hide Amenities" : "▼ Show Amenities"}
                         </button>
                         {expandedAmenitiesId === property.id && (
-                          <div className="flex flex-wrap gap-1 bg-neutral-950 p-3 rounded-xl border border-neutral-800 mt-2">
+                          <div className="flex flex-wrap gap-1 bg-white/[0.03] backdrop-blur-sm p-3 rounded-xl border border-white/10 mt-2">
                             {property.amenities.map((am, i) => (
-                              <span key={i} className="bg-neutral-900 border border-neutral-800 text-[10px] text-neutral-300 px-2.5 py-1 rounded-md">
+                              <span key={i} className="bg-neutral-900/70 border border-white/10 text-[10px] text-neutral-300 px-2.5 py-1 rounded-md">
                                 ✓ {am}
                               </span>
                             ))}
@@ -369,7 +385,7 @@ export default function PublicHomePage() {
                           {expandedDescId === property.id ? "▲ Hide Description" : "▼ Show Description"}
                         </button>
                         {expandedDescId === property.id && (
-                          <p className="text-[11px] text-neutral-300 bg-neutral-950 p-3 rounded-xl border border-neutral-800 mt-2 leading-relaxed">
+                          <p className="text-[11px] text-neutral-300 bg-white/[0.03] backdrop-blur-sm p-3 rounded-xl border border-white/10 mt-2 leading-relaxed">
                             {property.description}
                           </p>
                         )}
@@ -384,7 +400,7 @@ export default function PublicHomePage() {
                       setModalTab("reviews");
                       setSelectedProperty(property);
                     }}
-                    className="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-semibold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer"
+                    className="bg-white/5 hover:bg-white/10 border border-white/10 text-neutral-200 font-semibold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer"
                   >
                     Reviews
                   </button>
@@ -394,7 +410,7 @@ export default function PublicHomePage() {
                       setBookingSuccess(false);
                       setSelectedProperty(property);
                     }}
-                    className="flex-1 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold py-2.5 rounded-xl text-xs transition cursor-pointer shadow-lg shadow-amber-500/10"
+                    className="flex-1 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold py-2.5 rounded-xl text-xs transition cursor-pointer shadow-lg shadow-amber-500/15"
                   >
                     Book Now
                   </button>
@@ -405,9 +421,9 @@ export default function PublicHomePage() {
         )}
       </main>
 
-      {/* Upsell Services Section */}
-      <section id="upsells" className="border-t border-neutral-900 py-16 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto text-center space-y-6">
+      {/* Dynamic Upsell Services Section */}
+      <section id="upsells" className="border-t border-white/10 py-16 px-4 sm:px-8">
+        <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-xl">
           <div className="space-y-2">
             <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest block">
               ENHANCE YOUR STAY
@@ -418,46 +434,48 @@ export default function PublicHomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 space-y-2">
-              <div className="text-2xl">🚗</div>
-              <h3 className="text-xs font-bold text-white">Airport Pickup & Dropoff</h3>
-              <p className="text-[11px] text-neutral-400 leading-relaxed">
-                Hassle-free private transit from Entebbe International Airport directly to your doorstep.
-              </p>
+          {upsells.length === 0 ? (
+            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 text-xs text-neutral-400 italic">
+              Concierge add-ons available upon request. Message us on WhatsApp to customize your stay.
             </div>
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 space-y-2">
-              <div className="text-2xl">👨‍🍳</div>
-              <h3 className="text-xs font-bold text-white">Private Chef Services</h3>
-              <p className="text-[11px] text-neutral-400 leading-relaxed">
-                Enjoy custom-prepared local and international meals cooked right in your apartment or villa kitchen.
-              </p>
-            </div>
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 space-y-2">
-              <div className="text-2xl">🧭</div>
-              <h3 className="text-xs font-bold text-white">Guided Tours & Safaris</h3>
-              <p className="text-[11px] text-neutral-400 leading-relaxed">
-                Explore Kampala city highlights, Jinja source of the Nile, or wildlife safaris with trusted guides.
-              </p>
-            </div>
-          </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+              {upsells.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-neutral-900/50 backdrop-blur-sm border border-white/10 rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-amber-400/30 transition"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-2xl">{item.icon || "✨"}</span>
+                      <span className="text-amber-400 font-bold text-xs">
+                        ${item.price} <span className="text-[10px] text-neutral-400 font-normal">/{item.pricing_unit}</span>
+                      </span>
+                    </div>
+                    <h3 className="text-xs font-bold text-white">{item.title}</h3>
+                    <p className="text-[11px] text-neutral-400 leading-relaxed">{item.description}</p>
+                  </div>
 
-          <div className="pt-2">
-            <a
-              href="https://wa.me/256757386946?text=Hello%20La%20Estancia,%20I%20would%20like%20to%20inquire%20about%20your%20upsell%20services."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-6 py-3 rounded-xl transition items-center gap-2"
-            >
-              <span>💬 Book Upsell Services via WhatsApp</span>
-            </a>
-          </div>
+                  <a
+                    href={`https://wa.me/256757386946?text=${encodeURIComponent(
+                      `Hello La Estancia, I would like to add the *${item.title}* ($${item.price} ${item.pricing_unit}) upsell service to my stay.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-white/5 hover:bg-emerald-600 border border-white/10 text-white text-[11px] font-bold py-2 px-3 rounded-xl transition text-center block"
+                  >
+                    Request Service →
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       {/* About Us Section */}
-      <section id="about" className="bg-neutral-900/50 border-t border-neutral-900 py-16 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
+      <section id="about" className="border-t border-white/10 py-16 px-4 sm:px-8">
+        <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-xl">
           <h2 className="text-2xl font-bold text-white">About La Estancia Vacation Homes</h2>
           <p className="text-sm text-neutral-400 leading-relaxed">
             La Estancia is a premier short-stay property agency and co-hosting platform based in Uganda. We manage and market a handpicked portfolio of luxury apartments, standalone houses, mansions, and villas, offering travelers unmatched comfort and homeowners seamless property management.
@@ -466,21 +484,21 @@ export default function PublicHomePage() {
       </section>
 
       {/* Blog Section */}
-      <section id="blog" className="border-t border-neutral-900 py-16 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
+      <section id="blog" className="border-t border-white/10 py-16 px-4 sm:px-8">
+        <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-xl">
           <h2 className="text-2xl font-bold text-white">Host & Traveler Blog</h2>
           <p className="text-sm text-neutral-400">
             Discover travel tips, neighborhood guides across Kampala and beyond, and expert advice for short-stay property hosting.
           </p>
-          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 text-xs text-neutral-400 italic">
+          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 text-xs text-neutral-400 italic">
             New articles coming soon! Stay tuned for updates on Uganda&apos;s hospitality scene.
           </div>
         </div>
       </section>
 
       {/* Contact Us Section */}
-      <section id="contact" className="bg-neutral-900/50 border-t border-neutral-900 py-16 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
+      <section id="contact" className="border-t border-white/10 py-16 px-4 sm:px-8">
+        <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-xl">
           <h2 className="text-2xl font-bold text-white">Contact Us</h2>
           <p className="text-sm text-neutral-400">
             Get in touch for direct bookings, co-hosting inquiries, or property viewings.
@@ -496,7 +514,7 @@ export default function PublicHomePage() {
             </a>
             <a
               href="tel:+256780564778"
-              className="bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold px-5 py-3 rounded-xl transition"
+              className="bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold px-5 py-3 rounded-xl transition"
             >
               📞 Call: +256 780 564778
             </a>
@@ -506,12 +524,12 @@ export default function PublicHomePage() {
 
       {/* Property Details, Booking & Reviews Modal */}
       {selectedProperty && (
-        <div className="fixed inset-0 bg-neutral-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-neutral-900 border border-neutral-800 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative shadow-2xl">
+        <div className="fixed inset-0 bg-neutral-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-neutral-900/80 backdrop-blur-xl border border-white/10 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative shadow-2xl">
             {/* Close Button */}
             <button
               onClick={() => setSelectedProperty(null)}
-              className="absolute top-5 right-5 bg-neutral-800 hover:bg-neutral-700 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition cursor-pointer z-10"
+              className="absolute top-5 right-5 bg-white/5 hover:bg-white/10 border border-white/10 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition cursor-pointer z-10"
             >
               ✕
             </button>
@@ -530,7 +548,7 @@ export default function PublicHomePage() {
                   </p>
                 </div>
 
-                <div className="bg-neutral-950/80 border border-neutral-800 rounded-2xl p-6 sm:p-8 space-y-4">
+                <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4">
                   <div className="text-4xl">🎉</div>
                   <h4 className="text-sm font-bold text-white">Reservation & Guest Profile Logged!</h4>
                   <p className="text-xs text-neutral-400 leading-relaxed max-w-md mx-auto">
@@ -551,7 +569,7 @@ export default function PublicHomePage() {
                   </a>
                   <button
                     onClick={() => setSelectedProperty(null)}
-                    className="w-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 font-semibold py-3 rounded-xl text-xs transition cursor-pointer"
+                    className="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-neutral-300 font-semibold py-3 rounded-xl text-xs transition cursor-pointer"
                   >
                     Close
                   </button>
@@ -569,7 +587,7 @@ export default function PublicHomePage() {
                 </div>
 
                 {/* Property Specs */}
-                <div className="grid grid-cols-3 gap-4 bg-neutral-950/60 p-4 rounded-2xl border border-neutral-800 text-center text-xs">
+                <div className="grid grid-cols-3 gap-4 bg-white/[0.03] p-4 rounded-2xl border border-white/10 text-center text-xs">
                   <div>
                     <span className="text-neutral-400 block mb-1">Bedrooms</span>
                     <span className="font-bold text-white">{selectedProperty.bedrooms || 1}</span>
@@ -585,7 +603,7 @@ export default function PublicHomePage() {
                 </div>
 
                 {/* Modal Tab Switcher */}
-                <div className="flex border-b border-neutral-800">
+                <div className="flex border-b border-white/10">
                   <button
                     onClick={() => setModalTab("booking")}
                     className={`flex-1 pb-3 text-xs font-bold transition border-b-2 cursor-pointer ${
@@ -606,7 +624,7 @@ export default function PublicHomePage() {
 
                 {/* BOOKING TAB CONTENT */}
                 {modalTab === "booking" ? (
-                  <form onSubmit={handleBookingSubmit} className="space-y-4 bg-neutral-950/80 border border-neutral-800 rounded-2xl p-5">
+                  <form onSubmit={handleBookingSubmit} className="space-y-4 bg-white/[0.03] border border-white/10 rounded-2xl p-5">
                     <h3 className="text-sm font-bold text-white">Reserve Your Stay</h3>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -618,7 +636,7 @@ export default function PublicHomePage() {
                           value={guestName}
                           onChange={(e) => setGuestName(e.target.value)}
                           placeholder="e.g. David Mugisha"
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                         />
                       </div>
                       <div>
@@ -629,7 +647,7 @@ export default function PublicHomePage() {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+256..."
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                         />
                       </div>
                     </div>
@@ -642,7 +660,7 @@ export default function PublicHomePage() {
                           required
                           value={checkIn}
                           onChange={(e) => setCheckIn(e.target.value)}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                         />
                       </div>
                       <div>
@@ -652,7 +670,7 @@ export default function PublicHomePage() {
                           required
                           value={checkOut}
                           onChange={(e) => setCheckOut(e.target.value)}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                         />
                       </div>
                     </div>
@@ -663,7 +681,7 @@ export default function PublicHomePage() {
                         <select
                           value={nationality}
                           onChange={(e) => setNationality(e.target.value)}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                         >
                           <option value="Ugandan">Ugandan</option>
                           <option value="Kenyan">Kenyan</option>
@@ -680,7 +698,7 @@ export default function PublicHomePage() {
                         <select
                           value={ageGroup}
                           onChange={(e) => setAgeGroup(e.target.value)}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                         >
                           <option value="18-24">18 - 24 Years</option>
                           <option value="25-34">25 - 34 Years</option>
@@ -694,7 +712,7 @@ export default function PublicHomePage() {
                         <select
                           value={purposeOfStay}
                           onChange={(e) => setPurposeOfStay(e.target.value)}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                         >
                           <option value="Vacation / Leisure">Vacation / Leisure</option>
                           <option value="Business Trip">Business Trip</option>
@@ -712,7 +730,7 @@ export default function PublicHomePage() {
                           min={1}
                           value={adultsCount}
                           onChange={(e) => setAdultsCount(Number(e.target.value))}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                         />
                       </div>
                       <div>
@@ -722,7 +740,7 @@ export default function PublicHomePage() {
                           min={0}
                           value={childrenCount}
                           onChange={(e) => setChildrenCount(Number(e.target.value))}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                         />
                       </div>
                       <div>
@@ -730,7 +748,7 @@ export default function PublicHomePage() {
                         <select
                           value={childAgeBracket}
                           onChange={(e) => setChildAgeBracket(e.target.value)}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                         >
                           <option value="None / No Children">None / No Children</option>
                           <option value="0-3 Years (Infant / Toddler)">0-3 Years (Infant / Toddler)</option>
@@ -747,7 +765,7 @@ export default function PublicHomePage() {
                         value={specialRequests}
                         onChange={(e) => setSpecialRequests(e.target.value)}
                         placeholder="Any special requests or arrival notes..."
-                        className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500 resize-none"
+                        className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500 resize-none"
                       />
                     </div>
 
@@ -762,7 +780,7 @@ export default function PublicHomePage() {
                 ) : (
                   /* REVIEWS TAB CONTENT */
                   <div className="space-y-6">
-                    <div className="flex items-center justify-between bg-neutral-950/60 p-4 rounded-2xl border border-neutral-800">
+                    <div className="flex items-center justify-between bg-white/[0.03] p-4 rounded-2xl border border-white/10">
                       <div>
                         <h3 className="text-xs font-bold text-white">Guest Rating</h3>
                         <p className="text-[10px] text-neutral-400">Based on verified stays</p>
@@ -781,7 +799,7 @@ export default function PublicHomePage() {
                         <div className="text-center py-6 text-neutral-500 text-xs">No reviews yet. Be the first to leave one!</div>
                       ) : (
                         reviews.map((rev) => (
-                          <div key={rev.id} className="bg-neutral-950 p-3.5 rounded-xl border border-neutral-800 space-y-1">
+                          <div key={rev.id} className="bg-white/[0.03] p-3.5 rounded-xl border border-white/10 space-y-1">
                             <div className="flex items-center justify-between">
                               <span className="text-xs font-bold text-white">{rev.guest_name}</span>
                               <span className="text-amber-400 text-xs">{"★".repeat(rev.rating)}</span>
@@ -793,7 +811,7 @@ export default function PublicHomePage() {
                     </div>
 
                     {/* Submit Review Form */}
-                    <form onSubmit={handleReviewSubmit} className="space-y-3 bg-neutral-950/80 border border-neutral-800 rounded-2xl p-4">
+                    <form onSubmit={handleReviewSubmit} className="space-y-3 bg-white/[0.03] border border-white/10 rounded-2xl p-4">
                       <h4 className="text-xs font-bold text-white">Leave a Review</h4>
                       {reviewSuccess && <div className="text-emerald-400 text-[11px] font-medium">{reviewSuccess}</div>}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -804,7 +822,7 @@ export default function PublicHomePage() {
                             required
                             value={reviewName}
                             onChange={(e) => setReviewName(e.target.value)}
-                            className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2 text-xs text-white"
+                            className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2 text-xs text-white"
                           />
                         </div>
                         <div>
@@ -812,7 +830,7 @@ export default function PublicHomePage() {
                           <select
                             value={rating}
                             onChange={(e) => setRating(Number(e.target.value))}
-                            className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2 text-xs text-white"
+                            className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2 text-xs text-white"
                           >
                             <option value={5}>★★★★★ (5/5)</option>
                             <option value={4}>★★★★☆ (4/5)</option>
@@ -829,13 +847,13 @@ export default function PublicHomePage() {
                           required
                           value={comment}
                           onChange={(e) => setComment(e.target.value)}
-                          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-2 text-xs text-white resize-none"
+                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2 text-xs text-white resize-none"
                         />
                       </div>
                       <button
                         type="submit"
                         disabled={reviewSubmitting}
-                        className="w-full bg-neutral-800 hover:bg-neutral-700 text-white font-bold py-2.5 rounded-xl text-xs transition cursor-pointer"
+                        className="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold py-2.5 rounded-xl text-xs transition cursor-pointer"
                       >
                         {reviewSubmitting ? "Posting Review..." : "Submit Review"}
                       </button>
