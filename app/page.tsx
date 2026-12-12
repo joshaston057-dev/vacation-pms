@@ -1,4 +1,3 @@
-@'
 "use client";
 
 import { useState, useEffect } from "react";
@@ -843,6 +842,3 @@ export default function PublicHomePage() {
     </div>
   );
 }
-'@ | Set-Content -Path "app\page.tsx" -Encoding utf8
-
-npm.cmd run build
