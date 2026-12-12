@@ -193,17 +193,28 @@ export default function PublicHomePage() {
       ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
       : "No reviews yet";
 
+  const glassCardClass =
+    "bg-white/[0.07] backdrop-blur-xl border border-white/10 border-t-white/20 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.45)]";
+
+  const glassSectionClass =
+    "max-w-4xl mx-auto bg-white/[0.06] backdrop-blur-xl border border-white/10 border-t-white/20 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-[0_12px_40px_rgba(0,0,0,0.45)]";
+
   return (
-    <div className="min-h-screen bg-neutral-950 text-white flex flex-col">
-      <header className="border-b border-white/10 bg-neutral-950/75 backdrop-blur-lg sticky top-0 z-30">
+    <div className="min-h-screen bg-neutral-950 text-white flex flex-col relative overflow-hidden">
+      {/* Ambient Light Glows Behind Frosted Glass */}
+      <div className="pointer-events-none fixed -top-36 left-1/5 w-[28rem] h-[28rem] rounded-full bg-amber-500/15 blur-3xl z-0" />
+      <div className="pointer-events-none fixed top-1/3 right-1/6 w-[28rem] h-[28rem] rounded-full bg-orange-400/10 blur-3xl z-0" />
+      <div className="pointer-events-none fixed bottom-0 left-1/2 -translate-x-1/2 w-[32rem] h-[20rem] rounded-full bg-amber-300/10 blur-3xl z-0" />
+
+      <header className="border-b border-white/10 bg-neutral-950/65 backdrop-blur-xl sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/15 backdrop-blur-sm border border-amber-400/30 flex items-center justify-center text-amber-400 font-bold">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/20 backdrop-blur-md border border-amber-300/30 flex items-center justify-center text-amber-400 font-bold shadow-inner">
               LE
             </div>
             <div>
               <span className="font-bold text-white text-base tracking-tight block">LA ESTANCIA</span>
-              <span className="text-xs text-amber-500 font-semibold tracking-wider uppercase">Vacation Homes</span>
+              <span className="text-xs text-amber-400 font-semibold tracking-wider uppercase">Vacation Homes</span>
             </div>
           </div>
 
@@ -214,7 +225,7 @@ export default function PublicHomePage() {
             <a href="#contact" className="text-xs text-neutral-300 hover:text-amber-400 transition">Contact Us</a>
             <Link
               href="/portal"
-              className="bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold px-4 py-2.5 rounded-xl text-xs transition cursor-pointer"
+              className="bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold px-4 py-2.5 rounded-xl text-xs transition cursor-pointer shadow-lg shadow-amber-500/20"
             >
               Host Portal →
             </Link>
@@ -229,7 +240,7 @@ export default function PublicHomePage() {
             </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/10 text-white p-2.5 rounded-xl text-sm font-bold cursor-pointer transition"
+              className="bg-white/[0.08] hover:bg-white/[0.14] backdrop-blur-xl border border-white/10 border-t-white/20 text-white p-2.5 rounded-xl text-sm font-bold cursor-pointer transition"
             >
               {mobileMenuOpen ? "✕" : "☰"}
             </button>
@@ -237,25 +248,25 @@ export default function PublicHomePage() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="sm:hidden bg-neutral-900/90 backdrop-blur-xl border-b border-white/10 px-4 py-4 space-y-1 text-center text-xs shadow-2xl">
+          <div className="sm:hidden bg-neutral-900/80 backdrop-blur-2xl border-b border-white/10 px-4 py-4 space-y-1 text-center text-xs shadow-2xl">
             <a
               href="#about"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 text-neutral-300 hover:text-white hover:bg-white/5 rounded-lg transition"
+              className="block py-2.5 text-neutral-300 hover:text-white hover:bg-white/[0.07] rounded-lg transition"
             >
               About Us
             </a>
             <a
               href="#blog"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 text-neutral-300 hover:text-white hover:bg-white/5 rounded-lg transition"
+              className="block py-2.5 text-neutral-300 hover:text-white hover:bg-white/[0.07] rounded-lg transition"
             >
               Blog
             </a>
             <a
               href="#upsells"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 text-amber-400 font-bold hover:bg-white/5 rounded-lg transition"
+              className="block py-2.5 text-amber-400 font-bold hover:bg-white/[0.07] rounded-lg transition"
             >
               Upsell Services
             </a>
@@ -263,16 +274,16 @@ export default function PublicHomePage() {
         )}
       </header>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 text-center space-y-4">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 text-center space-y-4 relative z-10">
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
           Curated Luxury & Comfort in Uganda
         </h1>
-        <p className="text-sm sm:text-base text-neutral-400 max-w-2xl mx-auto">
+        <p className="text-sm sm:text-base text-neutral-300/90 max-w-2xl mx-auto">
           Explore our curated portfolio of short-stay apartments, standalone houses, mansions, and villas across Uganda. Book your stay or read guest reviews below.
         </p>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-8 relative z-10">
         <div className="flex items-center justify-center gap-2 flex-wrap">
           {categories.map((cat) => (
             <button
@@ -280,8 +291,8 @@ export default function PublicHomePage() {
               onClick={() => setFilteredCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
                 filteredCategory === cat
-                  ? "bg-amber-500 text-neutral-950 font-bold shadow-lg shadow-amber-500/15"
-                  : "bg-white/5 hover:bg-white/10 backdrop-blur-md text-neutral-300 border border-white/10"
+                  ? "bg-amber-500 text-neutral-950 font-bold shadow-lg shadow-amber-500/20"
+                  : "bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl text-neutral-200 border border-white/10 border-t-white/20 shadow-md"
               }`}
             >
               {cat === "All" ? "All Categories" : cat}
@@ -290,20 +301,20 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      <main className="max-w-7xl w-full mx-auto px-4 sm:px-8 pb-20 flex-1">
+      <main className="max-w-7xl w-full mx-auto px-4 sm:px-8 pb-20 flex-1 relative z-10">
         {loading ? (
-          <div className="text-center py-20 text-neutral-500 text-xs">Loading available properties...</div>
+          <div className="text-center py-20 text-neutral-400 text-xs">Loading available properties...</div>
         ) : filteredProperties.length === 0 ? (
-          <div className="text-center py-20 text-neutral-500 text-xs">No properties found in this category.</div>
+          <div className="text-center py-20 text-neutral-400 text-xs">No properties found in this category.</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProperties.map((property) => (
               <div
                 key={property.id}
-                className="bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between hover:border-white/20 transition"
+                className={`${glassCardClass} overflow-hidden flex flex-col justify-between hover:border-white/20 hover:bg-white/[0.09] transition`}
               >
                 <div>
-                  <div className="h-48 bg-neutral-900/60 relative overflow-hidden group">
+                  <div className="h-48 bg-neutral-900/50 relative overflow-hidden group">
                     {Array.isArray(property.images) && property.images.length > 0 ? (
                       <div className="flex overflow-x-auto snap-x snap-mandatory h-full w-full scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none]">
                         {property.images.map((imgUrl, idx) => (
@@ -313,18 +324,18 @@ export default function PublicHomePage() {
                               alt={`${property.title} photo ${idx + 1}`}
                               className="w-full h-full object-cover"
                             />
-                            <span className="absolute bottom-2 right-2 bg-neutral-950/75 backdrop-blur-md border border-white/10 text-white text-[9px] font-bold px-2 py-0.5 rounded-md">
+                            <span className="absolute bottom-2 right-2 bg-neutral-950/65 backdrop-blur-xl border border-white/15 text-white text-[9px] font-bold px-2 py-0.5 rounded-md">
                               {idx + 1} / {property.images.length}
                             </span>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-neutral-500 text-xs">
+                      <div className="w-full h-full flex items-center justify-center text-neutral-400 text-xs">
                         No Image Available
                       </div>
                     )}
-                    <span className="absolute top-3 left-3 bg-neutral-950/75 backdrop-blur-md text-amber-400 border border-amber-400/30 text-[10px] font-bold px-2.5 py-1 rounded-lg z-10 pointer-events-none">
+                    <span className="absolute top-3 left-3 bg-neutral-950/65 backdrop-blur-xl text-amber-300 border border-amber-300/30 text-[10px] font-bold px-2.5 py-1 rounded-lg z-10 pointer-events-none">
                       {property.category || "Property"}
                     </span>
                   </div>
@@ -334,9 +345,9 @@ export default function PublicHomePage() {
                       <h3 className="text-sm font-bold text-white">{property.title}</h3>
                       <span className="text-amber-400 font-black text-sm shrink-0">${property.price_per_night}/nt</span>
                     </div>
-                    <p className="text-xs text-neutral-400">📍 {property.location}</p>
+                    <p className="text-xs text-neutral-300/80">📍 {property.location}</p>
 
-                    <div className="flex gap-3 text-[11px] text-neutral-300 pt-1">
+                    <div className="flex gap-3 text-[11px] text-neutral-200 pt-1">
                       <span>🛏️ {property.bedrooms || 1} Beds</span>
                       <span>🚿 {property.bathrooms || 1} Baths</span>
                     </div>
@@ -351,9 +362,9 @@ export default function PublicHomePage() {
                           {expandedAmenitiesId === property.id ? "▲ Hide Amenities" : "▼ Show Amenities"}
                         </button>
                         {expandedAmenitiesId === property.id && (
-                          <div className="flex flex-wrap gap-1 bg-white/[0.03] backdrop-blur-sm p-3 rounded-xl border border-white/10 mt-2">
+                          <div className="flex flex-wrap gap-1 bg-white/[0.05] backdrop-blur-md p-3 rounded-xl border border-white/10 mt-2">
                             {property.amenities.map((am, i) => (
-                              <span key={i} className="bg-neutral-900/70 border border-white/10 text-[10px] text-neutral-300 px-2.5 py-1 rounded-md">
+                              <span key={i} className="bg-white/[0.06] border border-white/10 text-[10px] text-neutral-200 px-2.5 py-1 rounded-md">
                                 ✓ {am}
                               </span>
                             ))}
@@ -372,7 +383,7 @@ export default function PublicHomePage() {
                           {expandedDescId === property.id ? "▲ Hide Description" : "▼ Show Description"}
                         </button>
                         {expandedDescId === property.id && (
-                          <p className="text-[11px] text-neutral-300 bg-white/[0.03] backdrop-blur-sm p-3 rounded-xl border border-white/10 mt-2 leading-relaxed">
+                          <p className="text-[11px] text-neutral-200 bg-white/[0.05] backdrop-blur-md p-3 rounded-xl border border-white/10 mt-2 leading-relaxed">
                             {property.description}
                           </p>
                         )}
@@ -387,7 +398,7 @@ export default function PublicHomePage() {
                       setModalTab("reviews");
                       setSelectedProperty(property);
                     }}
-                    className="bg-white/5 hover:bg-white/10 border border-white/10 text-neutral-200 font-semibold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer"
+                    className="bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 border-t-white/20 text-neutral-100 font-semibold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer"
                   >
                     Reviews
                   </button>
@@ -397,7 +408,7 @@ export default function PublicHomePage() {
                       setBookingSuccess(false);
                       setSelectedProperty(property);
                     }}
-                    className="flex-1 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold py-2.5 rounded-xl text-xs transition cursor-pointer shadow-lg shadow-amber-500/15"
+                    className="flex-1 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold py-2.5 rounded-xl text-xs transition cursor-pointer shadow-lg shadow-amber-500/20"
                   >
                     Book Now
                   </button>
@@ -408,20 +419,20 @@ export default function PublicHomePage() {
         )}
       </main>
 
-      <section id="upsells" className="border-t border-white/10 py-16 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-xl">
+      <section id="upsells" className="border-t border-white/10 py-16 px-4 sm:px-8 relative z-10">
+        <div className={glassSectionClass}>
           <div className="space-y-2">
-            <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest block">
+            <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block">
               ENHANCE YOUR STAY
             </span>
             <h2 className="text-2xl font-bold text-white">Guest Upsell Services</h2>
-            <p className="text-sm text-neutral-400">
+            <p className="text-sm text-neutral-300/85">
               Make your stay at La Estancia unforgettable with our exclusive concierge and luxury add-on services.
             </p>
           </div>
 
           {upsells.length === 0 ? (
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 text-xs text-neutral-400 italic">
+            <div className="bg-white/[0.05] backdrop-blur-md border border-white/10 rounded-2xl p-6 text-xs text-neutral-300 italic">
               Concierge add-ons available upon request. Message us on WhatsApp to customize your stay.
             </div>
           ) : (
@@ -429,17 +440,17 @@ export default function PublicHomePage() {
               {upsells.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-neutral-900/50 backdrop-blur-sm border border-white/10 rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-amber-400/30 transition"
+                  className="bg-white/[0.06] backdrop-blur-xl border border-white/10 border-t-white/20 rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-amber-400/35 transition shadow-lg"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-2xl">{item.icon || "✨"}</span>
                       <span className="text-amber-400 font-bold text-xs">
-                        ${item.price} <span className="text-[10px] text-neutral-400 font-normal">/{item.pricing_unit}</span>
+                        ${item.price} <span className="text-[10px] text-neutral-300 font-normal">/{item.pricing_unit}</span>
                       </span>
                     </div>
                     <h3 className="text-xs font-bold text-white">{item.title}</h3>
-                    <p className="text-[11px] text-neutral-400 leading-relaxed">{item.description}</p>
+                    <p className="text-[11px] text-neutral-300/85 leading-relaxed">{item.description}</p>
                   </div>
 
                   <a
@@ -448,7 +459,7 @@ export default function PublicHomePage() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-white/5 hover:bg-emerald-600 border border-white/10 text-white text-[11px] font-bold py-2 px-3 rounded-xl transition text-center block"
+                    className="w-full bg-white/[0.08] hover:bg-emerald-600 border border-white/10 border-t-white/20 text-white text-[11px] font-bold py-2 px-3 rounded-xl transition text-center block"
                   >
                     Request Service →
                   </a>
@@ -459,31 +470,31 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      <section id="about" className="border-t border-white/10 py-16 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-xl">
+      <section id="about" className="border-t border-white/10 py-16 px-4 sm:px-8 relative z-10">
+        <div className={glassSectionClass}>
           <h2 className="text-2xl font-bold text-white">About La Estancia Vacation Homes</h2>
-          <p className="text-sm text-neutral-400 leading-relaxed">
+          <p className="text-sm text-neutral-300/85 leading-relaxed">
             La Estancia is a premier short-stay property agency and co-hosting platform based in Uganda. We manage and market a handpicked portfolio of luxury apartments, standalone houses, mansions, and villas, offering travelers unmatched comfort and homeowners seamless property management.
           </p>
         </div>
       </section>
 
-      <section id="blog" className="border-t border-white/10 py-16 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-xl">
+      <section id="blog" className="border-t border-white/10 py-16 px-4 sm:px-8 relative z-10">
+        <div className={glassSectionClass}>
           <h2 className="text-2xl font-bold text-white">Host & Traveler Blog</h2>
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-neutral-300/85">
             Discover travel tips, neighborhood guides across Kampala and beyond, and expert advice for short-stay property hosting.
           </p>
-          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 text-xs text-neutral-400 italic">
+          <div className="bg-white/[0.05] backdrop-blur-md border border-white/10 rounded-2xl p-6 text-xs text-neutral-300 italic">
             New articles coming soon! Stay tuned for updates on Uganda&apos;s hospitality scene.
           </div>
         </div>
       </section>
 
-      <section id="contact" className="border-t border-white/10 py-16 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-xl">
+      <section id="contact" className="border-t border-white/10 py-16 px-4 sm:px-8 relative z-10">
+        <div className={glassSectionClass}>
           <h2 className="text-2xl font-bold text-white">Contact Us</h2>
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-neutral-300/85">
             Get in touch for direct bookings, co-hosting inquiries, or property viewings.
           </p>
           <div className="flex justify-center gap-4 pt-2 flex-wrap">
@@ -491,13 +502,13 @@ export default function PublicHomePage() {
               href="https://wa.me/256757386946"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-5 py-3 rounded-xl transition"
+              className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-5 py-3 rounded-xl transition shadow-lg shadow-emerald-600/20"
             >
               💬 WhatsApp: +256 757 386946
             </a>
             <a
               href="tel:+256780564778"
-              className="bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold px-5 py-3 rounded-xl transition"
+              className="bg-white/[0.08] hover:bg-white/[0.14] backdrop-blur-xl border border-white/10 border-t-white/20 text-white text-xs font-bold px-5 py-3 rounded-xl transition"
             >
               📞 Call: +256 780 564778
             </a>
@@ -506,11 +517,11 @@ export default function PublicHomePage() {
       </section>
 
       {selectedProperty && (
-        <div className="fixed inset-0 bg-neutral-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-neutral-900/80 backdrop-blur-xl border border-white/10 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative shadow-2xl">
+        <div className="fixed inset-0 bg-neutral-950/75 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-neutral-900/75 backdrop-blur-2xl border border-white/10 border-t-white/20 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative shadow-[0_16px_48px_rgba(0,0,0,0.65)]">
             <button
               onClick={() => setSelectedProperty(null)}
-              className="absolute top-5 right-5 bg-white/5 hover:bg-white/10 border border-white/10 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition cursor-pointer z-10"
+              className="absolute top-5 right-5 bg-white/[0.08] hover:bg-white/[0.15] border border-white/10 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition cursor-pointer z-10"
             >
               ✕
             </button>
@@ -518,21 +529,21 @@ export default function PublicHomePage() {
             {bookingSuccess ? (
               <div className="py-6 space-y-6 text-center">
                 <div className="space-y-2">
-                  <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest block">
+                  <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block">
                     GUEST REGISTRATION & RESERVATION
                   </span>
                   <h3 className="text-lg sm:text-xl font-extrabold text-white">
                     Book: {selectedProperty.title}
                   </h3>
-                  <p className="text-xs text-neutral-400">
+                  <p className="text-xs text-neutral-300">
                     📍 {selectedProperty.location} | ${selectedProperty.price_per_night}/night
                   </p>
                 </div>
 
-                <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4">
+                <div className="bg-white/[0.06] backdrop-blur-md border border-white/10 border-t-white/20 rounded-2xl p-6 sm:p-8 space-y-4">
                   <div className="text-4xl">🎉</div>
                   <h4 className="text-sm font-bold text-white">Reservation & Guest Profile Logged!</h4>
-                  <p className="text-xs text-neutral-400 leading-relaxed max-w-md mx-auto">
+                  <p className="text-xs text-neutral-300 leading-relaxed max-w-md mx-auto">
                     Thank you, <span className="text-white font-semibold">{guestName}</span>. Your booking and check-in profile have been recorded. Tap below to send your confirmation straight to our WhatsApp concierge.
                   </p>
                 </div>
@@ -550,7 +561,7 @@ export default function PublicHomePage() {
                   </a>
                   <button
                     onClick={() => setSelectedProperty(null)}
-                    className="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-neutral-300 font-semibold py-3 rounded-xl text-xs transition cursor-pointer"
+                    className="w-full bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 text-neutral-200 font-semibold py-3 rounded-xl text-xs transition cursor-pointer"
                   >
                     Close
                   </button>
@@ -559,24 +570,24 @@ export default function PublicHomePage() {
             ) : (
               <>
                 <div className="space-y-2">
-                  <span className="bg-amber-500/10 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2.5 py-1 rounded-lg">
+                  <span className="bg-amber-500/15 text-amber-300 border border-amber-400/30 text-[10px] font-bold px-2.5 py-1 rounded-lg">
                     {selectedProperty.category}
                   </span>
                   <h2 className="text-xl sm:text-2xl font-bold text-white">{selectedProperty.title}</h2>
-                  <p className="text-xs text-neutral-400">📍 {selectedProperty.location}</p>
+                  <p className="text-xs text-neutral-300">📍 {selectedProperty.location}</p>
                 </div>
 
-                <div className="grid grid-cols-3 gap-4 bg-white/[0.03] p-4 rounded-2xl border border-white/10 text-center text-xs">
+                <div className="grid grid-cols-3 gap-4 bg-white/[0.06] backdrop-blur-md p-4 rounded-2xl border border-white/10 border-t-white/20 text-center text-xs">
                   <div>
-                    <span className="text-neutral-400 block mb-1">Bedrooms</span>
+                    <span className="text-neutral-300 block mb-1">Bedrooms</span>
                     <span className="font-bold text-white">{selectedProperty.bedrooms || 1}</span>
                   </div>
                   <div>
-                    <span className="text-neutral-400 block mb-1">Bathrooms</span>
+                    <span className="text-neutral-300 block mb-1">Bathrooms</span>
                     <span className="font-bold text-white">{selectedProperty.bathrooms || 1}</span>
                   </div>
                   <div>
-                    <span className="text-neutral-400 block mb-1">Price / Night</span>
+                    <span className="text-neutral-300 block mb-1">Price / Night</span>
                     <span className="font-bold text-amber-400">${selectedProperty.price_per_night}</span>
                   </div>
                 </div>
@@ -585,7 +596,7 @@ export default function PublicHomePage() {
                   <button
                     onClick={() => setModalTab("booking")}
                     className={`flex-1 pb-3 text-xs font-bold transition border-b-2 cursor-pointer ${
-                      modalTab === "booking" ? "border-amber-500 text-amber-400" : "border-transparent text-neutral-400"
+                      modalTab === "booking" ? "border-amber-400 text-amber-400" : "border-transparent text-neutral-400"
                     }`}
                   >
                     📅 Book This Property
@@ -593,7 +604,7 @@ export default function PublicHomePage() {
                   <button
                     onClick={() => setModalTab("reviews")}
                     className={`flex-1 pb-3 text-xs font-bold transition border-b-2 cursor-pointer ${
-                      modalTab === "reviews" ? "border-amber-500 text-amber-400" : "border-transparent text-neutral-400"
+                      modalTab === "reviews" ? "border-amber-400 text-amber-400" : "border-transparent text-neutral-400"
                     }`}
                   >
                     ★ Guest Reviews ({reviews.length})
@@ -601,64 +612,64 @@ export default function PublicHomePage() {
                 </div>
 
                 {modalTab === "booking" ? (
-                  <form onSubmit={handleBookingSubmit} className="space-y-4 bg-white/[0.03] border border-white/10 rounded-2xl p-5">
+                  <form onSubmit={handleBookingSubmit} className="space-y-4 bg-white/[0.05] backdrop-blur-md border border-white/10 border-t-white/20 rounded-2xl p-5">
                     <h3 className="text-sm font-bold text-white">Reserve Your Stay</h3>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[10px] font-medium text-neutral-400 mb-1">Your Full Name</label>
+                        <label className="block text-[10px] font-medium text-neutral-300 mb-1">Your Full Name</label>
                         <input
                           type="text"
                           required
                           value={guestName}
                           onChange={(e) => setGuestName(e.target.value)}
                           placeholder="e.g. David Mugisha"
-                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-medium text-neutral-400 mb-1">WhatsApp / Phone Number</label>
+                        <label className="block text-[10px] font-medium text-neutral-300 mb-1">WhatsApp / Phone Number</label>
                         <input
                           type="text"
                           required
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+256..."
-                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[10px] font-medium text-neutral-400 mb-1">Check-in Date</label>
+                        <label className="block text-[10px] font-medium text-neutral-300 mb-1">Check-in Date</label>
                         <input
                           type="date"
                           required
                           value={checkIn}
                           onChange={(e) => setCheckIn(e.target.value)}
-                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-medium text-neutral-400 mb-1">Check-out Date</label>
+                        <label className="block text-[10px] font-medium text-neutral-300 mb-1">Check-out Date</label>
                         <input
                           type="date"
                           required
                           value={checkOut}
                           onChange={(e) => setCheckOut(e.target.value)}
-                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-[10px] font-medium text-neutral-400 mb-1">Traveler Nationality</label>
+                        <label className="block text-[10px] font-medium text-neutral-300 mb-1">Traveler Nationality</label>
                         <select
                           value={nationality}
                           onChange={(e) => setNationality(e.target.value)}
-                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                         >
                           <option value="Ugandan">Ugandan</option>
                           <option value="Kenyan">Kenyan</option>
@@ -671,11 +682,11 @@ export default function PublicHomePage() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[10px] font-medium text-neutral-400 mb-1">Guest Age Bracket</label>
+                        <label className="block text-[10px] font-medium text-neutral-300 mb-1">Guest Age Bracket</label>
                         <select
                           value={ageGroup}
                           onChange={(e) => setAgeGroup(e.target.value)}
-                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                         >
                           <option value="18-24">18 - 24 Years</option>
                           <option value="25-34">25 - 34 Years</option>
@@ -685,11 +696,11 @@ export default function PublicHomePage() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[10px] font-medium text-neutral-400 mb-1">Purpose of Stay</label>
+                        <label className="block text-[10px] font-medium text-neutral-300 mb-1">Purpose of Stay</label>
                         <select
                           value={purposeOfStay}
                           onChange={(e) => setPurposeOfStay(e.target.value)}
-                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                         >
                           <option value="Vacation / Leisure">Vacation / Leisure</option>
                           <option value="Business Trip">Business Trip</option>
@@ -701,31 +712,31 @@ export default function PublicHomePage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-[10px] font-medium text-neutral-400 mb-1">Adults</label>
+                        <label className="block text-[10px] font-medium text-neutral-300 mb-1">Adults</label>
                         <input
                           type="number"
                           min={1}
                           value={adultsCount}
                           onChange={(e) => setAdultsCount(Number(e.target.value))}
-                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-medium text-neutral-400 mb-1">Children</label>
+                        <label className="block text-[10px] font-medium text-neutral-300 mb-1">Children</label>
                         <input
                           type="number"
                           min={0}
                           value={childrenCount}
                           onChange={(e) => setChildrenCount(Number(e.target.value))}
-                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-medium text-neutral-400 mb-1">Children Age Bracket</label>
+                        <label className="block text-[10px] font-medium text-neutral-300 mb-1">Children Age Bracket</label>
                         <select
                           value={childAgeBracket}
                           onChange={(e) => setChildAgeBracket(e.target.value)}
-                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                         >
                           <option value="None / No Children">None / No Children</option>
                           <option value="0-3 Years (Infant / Toddler)">0-3 Years (Infant / Toddler)</option>
@@ -736,13 +747,13 @@ export default function PublicHomePage() {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-medium text-neutral-400 mb-1">Special Requests / Notes</label>
+                      <label className="block text-[10px] font-medium text-neutral-300 mb-1">Special Requests / Notes</label>
                       <textarea
                         rows={2}
                         value={specialRequests}
                         onChange={(e) => setSpecialRequests(e.target.value)}
                         placeholder="Any special requests or arrival notes..."
-                        className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500 resize-none"
+                        className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400 resize-none"
                       />
                     </div>
 
@@ -756,55 +767,55 @@ export default function PublicHomePage() {
                   </form>
                 ) : (
                   <div className="space-y-6">
-                    <div className="flex items-center justify-between bg-white/[0.03] p-4 rounded-2xl border border-white/10">
+                    <div className="flex items-center justify-between bg-white/[0.06] backdrop-blur-md p-4 rounded-2xl border border-white/10 border-t-white/20">
                       <div>
                         <h3 className="text-xs font-bold text-white">Guest Rating</h3>
-                        <p className="text-[10px] text-neutral-400">Based on verified stays</p>
+                        <p className="text-[10px] text-neutral-300">Based on verified stays</p>
                       </div>
                       <div className="text-right">
                         <span className="text-lg font-black text-amber-400">★ {avgRating}</span>
-                        <span className="text-[10px] text-neutral-400 block">{reviews.length} reviews</span>
+                        <span className="text-[10px] text-neutral-300 block">{reviews.length} reviews</span>
                       </div>
                     </div>
 
                     <div className="space-y-3 max-h-48 overflow-y-auto pr-1">
                       {reviewsLoading ? (
-                        <div className="text-center py-6 text-neutral-500 text-xs">Loading reviews...</div>
+                        <div className="text-center py-6 text-neutral-400 text-xs">Loading reviews...</div>
                       ) : reviews.length === 0 ? (
-                        <div className="text-center py-6 text-neutral-500 text-xs">No reviews yet. Be the first to leave one!</div>
+                        <div className="text-center py-6 text-neutral-400 text-xs">No reviews yet. Be the first to leave one!</div>
                       ) : (
                         reviews.map((rev) => (
-                          <div key={rev.id} className="bg-white/[0.03] p-3.5 rounded-xl border border-white/10 space-y-1">
+                          <div key={rev.id} className="bg-white/[0.05] backdrop-blur-md p-3.5 rounded-xl border border-white/10 space-y-1">
                             <div className="flex items-center justify-between">
                               <span className="text-xs font-bold text-white">{rev.guest_name}</span>
                               <span className="text-amber-400 text-xs">{"★".repeat(rev.rating)}</span>
                             </div>
-                            <p className="text-xs text-neutral-300">{rev.comment}</p>
+                            <p className="text-xs text-neutral-200">{rev.comment}</p>
                           </div>
                         ))
                       )}
                     </div>
 
-                    <form onSubmit={handleReviewSubmit} className="space-y-3 bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+                    <form onSubmit={handleReviewSubmit} className="space-y-3 bg-white/[0.05] backdrop-blur-md border border-white/10 border-t-white/20 rounded-2xl p-4">
                       <h4 className="text-xs font-bold text-white">Leave a Review</h4>
                       {reviewSuccess && <div className="text-emerald-400 text-[11px] font-medium">{reviewSuccess}</div>}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[10px] text-neutral-400 mb-1">Your Name</label>
+                          <label className="block text-[10px] text-neutral-300 mb-1">Your Name</label>
                           <input
                             type="text"
                             required
                             value={reviewName}
                             onChange={(e) => setReviewName(e.target.value)}
-                            className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2 text-xs text-white"
+                            className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2 text-xs text-white"
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] text-neutral-400 mb-1">Rating</label>
+                          <label className="block text-[10px] text-neutral-300 mb-1">Rating</label>
                           <select
                             value={rating}
                             onChange={(e) => setRating(Number(e.target.value))}
-                            className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2 text-xs text-white"
+                            className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2 text-xs text-white"
                           >
                             <option value={5}>★★★★★ (5/5)</option>
                             <option value={4}>★★★★☆ (4/5)</option>
@@ -815,19 +826,19 @@ export default function PublicHomePage() {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-[10px] text-neutral-400 mb-1">Comment</label>
+                        <label className="block text-[10px] text-neutral-300 mb-1">Comment</label>
                         <textarea
                           rows={2}
                           required
                           value={comment}
                           onChange={(e) => setComment(e.target.value)}
-                          className="w-full bg-neutral-950/70 border border-white/10 rounded-lg p-2 text-xs text-white resize-none"
+                          className="w-full bg-neutral-950/65 border border-white/10 rounded-lg p-2 text-xs text-white resize-none"
                         />
                       </div>
                       <button
                         type="submit"
                         disabled={reviewSubmitting}
-                        className="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold py-2.5 rounded-xl text-xs transition cursor-pointer"
+                        className="w-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/10 border-t-white/20 text-white font-bold py-2.5 rounded-xl text-xs transition cursor-pointer"
                       >
                         {reviewSubmitting ? "Posting Review..." : "Submit Review"}
                       </button>
